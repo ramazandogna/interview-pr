@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Preparation</title>
+<style>
+:root{
+  --bg:#f6f7f9;--surface:#fff;--surface-2:#f1f3f6;--border:#dfe3e8;--text:#1b1f24;--muted:#5b6470;
+  --accent:#2f5bd3;--accent-weak:#e8eefc;--ok:#18794e;--ok-bg:#eaf6ef;--ok-border:#9fd5b5;
+  --p0:#b42318;--p0-bg:#fdecea;--p1:#9a5b00;--p1-bg:#fff4e0;--p2:#4b4fb8;--p2-bg:#eeeefc;
+  --code-bg:#0f172a;--code-text:#e2e8f0;--shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --radius:10px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+[data-theme="dark"]{
+  --bg:#0e1116;--surface:#161b22;--surface-2:#1d232c;--border:#2b333e;--text:#e6e9ee;--muted:#9aa4b1;
+  --accent:#7aa2ff;--accent-weak:#1c2740;--ok:#4cc38a;--ok-bg:#12261c;--ok-border:#235c3d;
+  --p0:#ff8a80;--p0-bg:#3a1917;--p1:#ffc266;--p1-bg:#33260f;--p2:#a9adff;--p2-bg:#1f2040;
+  --code-bg:#0a0d12;--code-text:#dbe2ea;--shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:150px}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.top-row{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;letter-spacing:-.01em;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 0 10px}
+.mode-btn{text-align:left;border:1px solid var(--border);background:var(--surface-2);border-radius:var(--radius);padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.mode-btn .kicker{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.mode-btn .title{font-weight:650}
+.mode-btn .sub{font-size:12.5px;color:var(--muted)}
+.mode-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-weak);box-shadow:inset 0 0 0 1px var(--accent)}
+.mode-btn[aria-pressed="true"] .kicker{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 2fr;gap:8px;padding-bottom:10px;align-items:stretch}
+.stat{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:6px 12px}
+.stat .k{font-size:11.5px;color:var(--muted)}
+.stat .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.progress-card{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.bar{height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.pri-split{display:flex;gap:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.icon-btn{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:13px}
+.icon-btn:hover{background:var(--surface-2)}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:260px 1fr;gap:20px;padding:18px 0 60px}
+aside.side{position:sticky;top:var(--side-top,200px);align-self:start;max-height:calc(100vh - var(--side-top,200px) - 12px);overflow:auto}
+.side h2{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;text-transform:uppercase}
+.cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.cat-link{width:100%;border:1px solid transparent;background:none;border-radius:8px;padding:6px 8px;text-align:left;display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center;font-size:13.5px}
+.cat-link:hover{background:var(--surface)}
+.cat-link[aria-current="true"]{background:var(--surface);border-color:var(--accent)}
+.cat-link .cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cat-link .mini{grid-column:2 / 4;height:3px;border-radius:9px;background:var(--border);overflow:hidden}
+.cat-link .mini>span{display:block;height:100%;background:var(--ok)}
+.ico{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:10.5px;font-weight:800;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);font-family:var(--mono)}
+.side-tools{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.side-tools .icon-btn{text-align:left}
+.profile-note{font-size:12.5px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px;margin-top:14px}
+
+/* Toolbar */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:5px 11px;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--surface);border-color:var(--text)}
+select.cat-select{padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.result-info{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+
+/* Categories & questions */
+section.cat{margin-bottom:26px}
+.cat-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cat-head h2{font-size:17px;margin:0}
+.cat-head .meta{margin-left:auto;font-size:12.5px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.cat-head .bar{width:110px}
+.qlist{display:flex;flex-direction:column;gap:6px}
+.q{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.q.solved{background:var(--ok-bg);border-color:var(--ok-border);border-left-color:var(--ok)}
+.q-row{display:flex;align-items:stretch}
+.q-toggle{flex:1;display:flex;gap:10px;align-items:flex-start;background:none;border:0;text-align:left;padding:11px 12px;min-width:0}
+.q-num{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:34px;padding-top:2px}
+.q-text{flex:1;min-width:0;font-weight:560}
+.q.solved .q-text{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+.badges{display:flex;gap:5px;align-items:center;flex-shrink:0;padding-top:1px}
+.badge{font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;letter-spacing:.02em;white-space:nowrap}
+.badge.P0{color:var(--p0);background:var(--p0-bg)}
+.badge.P1{color:var(--p1);background:var(--p1-bg)}
+.badge.P2{color:var(--p2);background:var(--p2-bg)}
+.badge.new{color:var(--muted);background:var(--surface-2);border:1px solid var(--border)}
+.chev{transition:transform .15s;color:var(--muted);flex-shrink:0;margin-top:3px}
+.q-toggle[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.check{border:0;background:none;padding:0 12px;display:grid;place-items:center;color:var(--muted)}
+.check .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border);display:grid;place-items:center;background:var(--surface)}
+.check[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.panel{padding:4px 18px 16px 56px;border-top:1px solid var(--border)}
+.panel h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.panel p{margin:6px 0}
+.panel ul{margin:6px 0;padding-left:20px}
+.panel li{margin:3px 0}
+.short{background:var(--accent-weak);border-left:3px solid var(--accent);padding:10px 12px;border-radius:0 8px 8px 0}
+.tip{background:var(--surface-2);border-radius:8px;padding:10px 12px}
+.improve{border:1px dashed var(--p1);border-radius:8px;padding:10px 12px;background:var(--p1-bg)}
+.improve b{color:var(--text)}
+.source-note{font-size:12px;color:var(--muted);margin-top:10px}
+pre{background:var(--code-bg);color:var(--code-text);padding:12px 14px;border-radius:8px;overflow:auto;font:12.5px/1.55 var(--mono);margin:6px 0;max-width:100%}
+code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:0 4px}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+.rel{display:flex;flex-wrap:wrap;gap:6px}
+.rel button{border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:3px 10px;font-size:12.5px;color:var(--accent)}
+.panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn-solve{background:var(--ok);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600}
+.btn-ghost{background:none;border:1px solid var(--border);border-radius:8px;padding:7px 12px}
+textarea.note{width:100%;min-height:70px;border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--surface);color:var(--text);font:13.5px/1.5 inherit;resize:vertical}
+.empty{text-align:center;padding:40px 10px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--surface);padding:9px 16px;border-radius:9px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.show{opacity:1}
+dialog{border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);max-width:520px;width:calc(100% - 32px);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0 0 8px;font-size:18px}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.btn-danger{background:var(--p0);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600}
+.btn-danger:disabled{opacity:.4;cursor:not-allowed}
+dialog input[type=text]{width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside.side{position:static;max-height:none}
+  .cat-list{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .cat-link{width:auto;white-space:nowrap;grid-template-columns:22px auto auto}
+  .cat-link .mini{display:none}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .progress-card{grid-column:1 / -1}
+  html{scroll-padding-top:20px}
+}
+@media (max-width:560px){
+  .modes{grid-template-columns:1fr 1fr}
+  .mode-btn .sub{display:none}
+  .stat .v{font-size:16px}
+  .panel{padding:4px 12px 14px 14px}
+  .q-num{display:none}
+  .badges .badge.new{display:none}
+  header.top{position:static}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">IP</span> Interview Preparation</div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Temayı değiştir">◐ Tema</button>
+    </div>
+    <div class="modes" role="group" aria-label="Çalışma modu">
+      <button class="mode-btn" type="button" data-mode="be" aria-pressed="false">
+        <span class="kicker">BACKEND FOCUSED</span>
+        <span class="title">Java + Spring Boot</span>
+        <span class="sub">JVM, concurrency, Spring, JPA, SQL, sistem tasarımı</span>
+      </button>
+      <button class="mode-btn" type="button" data-mode="fe" aria-pressed="false">
+        <span class="kicker">FRONTEND FOCUSED</span>
+        <span class="title">JavaScript + TypeScript + React</span>
+        <span class="sub">JS, TS, React, Next.js, tarayıcı, mimari, performans</span>
+      </button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><div class="k">Total Questions</div><div class="v" id="stTotal">0</div></div>
+      <div class="stat"><div class="k">Solved</div><div class="v" id="stSolved">0</div></div>
+      <div class="stat"><div class="k">Remaining</div><div class="v" id="stRemain">0</div></div>
+      <div class="stat"><div class="k">Progress</div><div class="v" id="stPct">0%</div></div>
+      <div class="stat progress-card">
+        <div class="bar" role="progressbar" aria-label="Modun genel ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="stBarWrap"><span id="stBar"></span></div>
+        <div class="pri-split" id="stPri"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside class="side" aria-label="Kategoriler">
+    <h2>Kategoriler</h2>
+    <ul class="cat-list" id="catNav"></ul>
+    <div class="profile-note" id="profileNote"></div>
+    <div class="side-tools">
+      <button class="icon-btn" type="button" id="exportBtn">⇩ İlerlemeyi dışa aktar (JSON)</button>
+      <button class="icon-btn" type="button" id="importBtn">⇧ JSON içe aktar</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="icon-btn" type="button" id="resetBtn">↺ İlerlemeyi sıfırla…</button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="toolbar">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="searchInput">Soru ve cevaplarda ara</label>
+        <input id="searchInput" type="search" placeholder="Soru ve cevaplarda ara… (ör. Closure, N+1)" autocomplete="off">
+      </div>
+      <label class="sr-only" for="catSelect">Kategori filtresi</label>
+      <select id="catSelect" class="cat-select"></select>
+    </div>
+    <div class="chips" role="group" aria-label="Durum ve öncelik filtresi" id="filterChips" style="margin-bottom:12px">
+      <button class="chip" type="button" data-f="all">Tüm sorular</button>
+      <button class="chip" type="button" data-f="open">Çözülmeyenler</button>
+      <button class="chip" type="button" data-f="solved">Çözülenler</button>
+      <button class="chip" type="button" data-f="P0">P0</button>
+      <button class="chip" type="button" data-f="P1">P1</button>
+      <button class="chip" type="button" data-f="P2">P2</button>
+    </div>
+    <p class="result-info" id="resultInfo" aria-live="polite"></p>
+    <div id="content"></div>
+  </main>
+</div>
+
+<dialog id="resetDialog" aria-labelledby="resetTitle">
+  <h2 id="resetTitle">İlerlemeyi sıfırla</h2>
+  <p>Hangi ilerleme silinsin? Bu işlem geri alınamaz; önce JSON yedeği almanı öneririm.</p>
+  <p><label><input type="radio" name="resetScope" value="current" checked> Sadece aktif mod (<span id="resetModeName"></span>)</label><br>
+     <label><input type="radio" name="resetScope" value="all"> Her iki mod + notlar</label></p>
+  <p><label for="resetConfirm">Onaylamak için <b>SIFIRLA</b> yaz:</label></p>
+  <input type="text" id="resetConfirm" autocomplete="off">
+  <div class="row">
+    <button type="button" class="btn-ghost" id="resetCancel">Vazgeç</button>
+    <button type="button" class="btn-danger" id="resetDo" disabled>Sıfırla</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== Soru verisi (build sırasında src/data/*.js dosyalarından eklenir) ===== */
+window.QB = { be: { cats: [], qs: [] }, fe: { cats: [], qs: [] } };
+</script>
+<!--DATA-->
+<script>
+/* =====================================================================
+   Interview Preparation — uygulama mantığı
+   - Veri: window.QB (statik, HTML içinde)
+   - İlerleme: IndexedDB (fallback: localStorage), modlar bağımsız
+   - Soru ilerlemesi index'e değil sabit id'ye bağlı
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  const SCHEMA_VERSION = 1;
+  const DB_NAME = 'interview-prep';
+  const STORE = 'kv';
+  const KEY = 'state';
+  const LS_KEY = 'interview-prep-state';
+
+  // ---------- Storage (IndexedDB + localStorage fallback) ----------
+  const storage = {
+    db: null,
+    async open() {
+      if (!('indexedDB' in window)) return null;
+      return new Promise((resolve) => {
+        let req;
+        try { req = indexedDB.open(DB_NAME, 1); } catch (e) { resolve(null); return; }
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+        req.onsuccess = () => { this.db = req.result; resolve(this.db); };
+        req.onerror = () => resolve(null);
+        req.onblocked = () => resolve(null);
+      });
+    },
+    async load() {
+      let fromIdb = null;
+      if (this.db) {
+        fromIdb = await new Promise((resolve) => {
+          try {
+            const r = this.db.transaction(STORE, 'readonly').objectStore(STORE).get(KEY);
+            r.onsuccess = () => resolve(r.result || null);
+            r.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+      if (fromIdb) return fromIdb;
+      try { const raw = localStorage.getItem(LS_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    },
+    save(state) {
+      const snapshot = JSON.parse(JSON.stringify(state));
+      // Her zaman localStorage'a da yaz: IndexedDB temizlenirse yedek kalır.
+      try { localStorage.setItem(LS_KEY, JSON.stringify(snapshot)); } catch (e) { /* kota dolu olabilir */ }
+      if (!this.db) return;
+      try { this.db.transaction(STORE, 'readwrite').objectStore(STORE).put(snapshot, KEY); } catch (e) { /* yut */ }
+    }
+  };
+
+  function freshState() {
+    return {
+      version: SCHEMA_VERSION,
+      modes: { be: { solved: {} }, fe: { solved: {} } },
+      notes: {},
+      ui: { mode: 'be', filter: 'all', cat: 'all', theme: null }
+    };
+  }
+
+  // Eski/eksik kayıtları güvenle mevcut şemaya taşı (ileriye dönük migration noktası).
+  function migrate(s) {
+    const base = freshState();
+    if (!s || typeof s !== 'object') return base;
+    const out = base;
+    if (s.modes && typeof s.modes === 'object') {
+      for (const m of ['be', 'fe']) {
+        const src = s.modes[m] && s.modes[m].solved;
+        if (src && typeof src === 'object') {
+          for (const [id, v] of Object.entries(src)) if (typeof id === 'string' && v) out.modes[m].solved[id] = typeof v === 'number' ? v : Date.now();
+        }
+      }
+    }
+    if (s.notes && typeof s.notes === 'object') {
+      for (const [id, v] of Object.entries(s.notes)) if (typeof v === 'string' && v.trim()) out.notes[id] = v.slice(0, 20000);
+    }
+    if (s.ui && typeof s.ui === 'object') {
+      if (s.ui.mode === 'be' || s.ui.mode === 'fe') out.ui.mode = s.ui.mode;
+      if (['all', 'open', 'solved', 'P0', 'P1', 'P2'].includes(s.ui.filter)) out.ui.filter = s.ui.filter;
+      if (typeof s.ui.cat === 'string') out.ui.cat = s.ui.cat;
+      if (s.ui.theme === 'dark' || s.ui.theme === 'light') out.ui.theme = s.ui.theme;
+    }
+    return out;
+  }
+
+  // Soru havuzu değişse bile id'si korunan sorular ilerlemesini korur.
+  // Yeniden adlandırılan id'ler için alias tablosu: { eskiId: yeniId }
+  function applyAliases(state) {
+    for (const m of ['be', 'fe']) {
+      const aliases = (QB[m] && QB[m].aliases) || {};
+      const solved = state.modes[m].solved;
+      for (const [oldId, newId] of Object.entries(aliases)) {
+        if (solved[oldId] && !solved[newId]) solved[newId] = solved[oldId];
+        if (state.notes[oldId] && !state.notes[newId]) state.notes[newId] = state.notes[oldId];
+      }
+    }
+  }
+
+  // ---------- Minimal, güvenli metin -> HTML ----------
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function inline(s) {
+    return esc(s)
+      .replace(/‹([^›]+)›/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+  function md(text) {
+    if (!text) return '';
+    const lines = String(text).split('\n');
+    let html = '', list = false, para = [];
+    const flush = () => { if (para.length) { html += '<p>' + inline(para.join(' ')) + '</p>'; para = []; } };
+    for (const raw of lines) {
+      const line = raw.trimEnd();
+      if (/^\s*[-•]\s+/.test(line)) {
+        flush();
+        if (!list) { html += '<ul>'; list = true; }
+        html += '<li>' + inline(line.replace(/^\s*[-•]\s+/, '')) + '</li>';
+      } else if (!line.trim()) {
+        flush(); if (list) { html += '</ul>'; list = false; }
+      } else {
+        if (list) { html += '</ul>'; list = false; }
+        para.push(line.trim());
+      }
+    }
+    flush(); if (list) html += '</ul>';
+    return html;
+  }
+
+  // ---------- State ----------
+  let state = freshState();
+  const openIds = new Set();
+  let searchTerm = '';
+  const $ = (id) => document.getElementById(id);
+  const norm = (s) => String(s || '').toLocaleLowerCase('tr').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+
+  // Arama indeksi (mod başına bir kez)
+  const indexCache = {};
+  function searchIndex(mode) {
+    if (indexCache[mode]) return indexCache[mode];
+    const map = new Map();
+    for (const q of QB[mode].qs) {
+      const imp = q.imp ? [q.imp.cur, q.imp.miss, q.imp.better].join(' ') : '';
+      map.set(q.id, norm([q.q, q.a, q.d, q.code, q.sc, q.tip, imp, q.c].join(' ')));
+    }
+    return (indexCache[mode] = map);
+  }
+
+  const data = () => QB[state.ui.mode];
+  const solvedMap = () => state.modes[state.ui.mode].solved;
+  const isSolved = (id) => !!solvedMap()[id];
+
+  let saveTimer = null;
+  function persist() { clearTimeout(saveTimer); saveTimer = setTimeout(() => storage.save(state), 150); }
+
+  // ---------- Toast ----------
+  let toastTimer;
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // ---------- Stats (filtreden bağımsız, modun gerçek toplamı) ----------
+  function renderStats() {
+    const qs = data().qs;
+    const total = qs.length;
+    const solved = qs.filter((q) => isSolved(q.id)).length;
+    const pct = total ? Math.round((solved / total) * 100) : 0;
+    $('stTotal').textContent = total;
+    $('stSolved').textContent = solved;
+    $('stRemain').textContent = total - solved;
+    $('stPct').textContent = pct + '%';
+    $('stBar').style.width = pct + '%';
+    $('stBarWrap').setAttribute('aria-valuenow', pct);
+    const pri = ['P0', 'P1', 'P2'].map((p) => {
+      const all = qs.filter((q) => q.p === p);
+      const s = all.filter((q) => isSolved(q.id)).length;
+      return `<span><span class="badge ${p}">${p}</span> ${s}/${all.length}</span>`;
+    });
+    $('stPri').innerHTML = pri.join('');
+    renderCatNav();
+    // Kategori başlıklarındaki sayaçları güncelle
+    for (const c of data().cats) {
+      const el = document.querySelector(`[data-cat-meta="${c.id}"]`);
+      if (!el) continue;
+      const { s, t } = catCount(c.id);
+      el.querySelector('.cm-text').textContent = `${s}/${t} · %${t ? Math.round((s / t) * 100) : 0}`;
+      el.querySelector('.bar>span').style.width = (t ? (s / t) * 100 : 0) + '%';
+    }
+  }
+  function catCount(catId) {
+    const qs = data().qs.filter((q) => q.c === catId);
+    return { s: qs.filter((q) => isSolved(q.id)).length, t: qs.length };
+  }
+
+  function renderCatNav() {
+    const nav = $('catNav');
+    const items = [{ id: 'all', name: 'Tümü', icon: '∑' }].concat(data().cats);
+    nav.innerHTML = items.map((c) => {
+      let s, t;
+      if (c.id === 'all') { t = data().qs.length; s = data().qs.filter((q) => isSolved(q.id)).length; }
+      else ({ s, t } = catCount(c.id));
+      const pct = t ? (s / t) * 100 : 0;
+      return `<li><button type="button" class="cat-link" data-cat="${esc(c.id)}" aria-current="${state.ui.cat === c.id}">
+        <span class="ico" aria-hidden="true">${esc(c.icon || '•')}</span><span>${esc(c.name)}</span>
+        <span class="cnt">${s}/${t}</span><span class="mini"><span style="width:${pct}%"></span></span></button></li>`;
+    }).join('');
+  }
+
+  function renderCatSelect() {
+    const sel = $('catSelect');
+    sel.innerHTML = '<option value="all">Tüm kategoriler</option>' +
+      data().cats.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+    sel.value = data().cats.some((c) => c.id === state.ui.cat) ? state.ui.cat : 'all';
+    state.ui.cat = sel.value;
+  }
+
+  // ---------- Filtre ----------
+  function matches(q) {
+    const f = state.ui.filter;
+    if (f === 'open' && isSolved(q.id)) return false;
+    if (f === 'solved' && !isSolved(q.id)) return false;
+    if ((f === 'P0' || f === 'P1' || f === 'P2') && q.p !== f) return false;
+    if (state.ui.cat !== 'all' && q.c !== state.ui.cat) return false;
+    if (searchTerm) {
+      const hay = searchIndex(state.ui.mode).get(q.id);
+      const terms = searchTerm.split(/\s+/).filter(Boolean);
+      if (!terms.every((t) => hay.includes(t))) return false;
+    }
+    return true;
+  }
+
+  // ---------- Liste render ----------
+  const numberOf = {};
+  function computeNumbers() {
+    for (const m of ['be', 'fe']) {
+      numberOf[m] = {};
+      let i = 0;
+      for (const c of QB[m].cats) for (const q of QB[m].qs) if (q.c === c.id) numberOf[m][q.id] = ++i;
+    }
+  }
+
+  const CHEV = '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const TICK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>';
+
+  function rowHtml(q) {
+    const solved = isSolved(q.id);
+    const open = openIds.has(q.id);
+    const n = numberOf[state.ui.mode][q.id];
+    return `<article class="q${solved ? ' solved' : ''}" id="q-${esc(q.id)}" data-id="${esc(q.id)}">
+      <div class="q-row">
+        <button type="button" class="q-toggle" aria-expanded="${open}" aria-controls="p-${esc(q.id)}">
+          ${CHEV}<span class="q-num">#${n}</span><span class="q-text">${inline(q.q)}</span>
+          <span class="badges">${q.s ? '' : '<span class="badge new" title="Kaynakta olmayan, eklenen soru">Eklenen Soru</span>'}<span class="badge ${q.p}">${q.p}</span></span>
+        </button>
+        <button type="button" class="check" aria-pressed="${solved}" aria-label="${solved ? 'Çözülmedi olarak işaretle' : 'Çözüldü olarak işaretle'}: ${esc(q.q)}"><span class="box">${solved ? TICK : ''}</span></button>
+      </div>
+      <div class="panel" id="p-${esc(q.id)}" role="region" aria-label="Cevap" ${open ? '' : 'hidden'}>${open ? panelHtml(q) : ''}</div>
+    </article>`;
+  }
+
+  function panelHtml(q) {
+    const byId = (id) => data().qs.find((x) => x.id === id);
+    let h = '';
+    h += `<h3>Kısa cevap</h3><div class="short">${md(q.a)}</div>`;
+    if (q.d) h += `<h3>Detaylı açıklama</h3>${md(q.d)}`;
+    if (q.code) h += `<h3>Kod örneği</h3><pre><code>${esc(q.code)}</code></pre>`;
+    if (q.sc) h += `<h3>Gerçek proje senaryosu</h3>${md(q.sc)}`;
+    if (q.tip) h += `<h3>Mülakat ipucu</h3><div class="tip">${md(q.tip)}</div>`;
+    if (q.imp) {
+      h += `<h3>Cevabı geliştirelim</h3><div class="improve">`;
+      if (q.imp.cur) h += `<p><b>Mevcut cevap:</b> ${inline(q.imp.cur)}</p>`;
+      if (q.imp.miss) h += `<p><b>Eksik / hatalı nokta:</b> ${inline(q.imp.miss)}</p>`;
+      if (q.imp.better) h += `<p><b>Daha güçlü mülakat cevabı:</b> ${inline(q.imp.better)}</p>`;
+      h += `</div>`;
+    }
+    const rel = (q.rel || []).map(byId).filter(Boolean);
+    if (rel.length) h += `<h3>İlgili sorular</h3><div class="rel">${rel.map((r) => `<button type="button" data-goto="${esc(r.id)}">${inline(r.q)}</button>`).join('')}</div>`;
+    h += `<h3>Kişisel not</h3><label class="sr-only" for="note-${esc(q.id)}">Kişisel not</label>
+      <textarea class="note" id="note-${esc(q.id)}" data-note="${esc(q.id)}" placeholder="Kendi cümlelerinle cevabın, proje örneğin…">${esc(state.notes[q.id] || '')}</textarea>`;
+    const solved = isSolved(q.id);
+    h += `<div class="panel-actions">
+      ${solved ? '<button type="button" class="btn-ghost" data-act="unsolve">Çözülmedi olarak işaretle</button>' : '<button type="button" class="btn-solve" data-act="solve">✓ Çözüldü</button>'}
+      <button type="button" class="btn-ghost" data-act="close">Kapat</button></div>`;
+    h += `<p class="source-note">${q.s ? 'Kaynak: mülakat notların (cevap mülakat formatına göre düzenlendi' + (q.imp ? ', eksikler “Cevabı geliştirelim” bölümünde' : '') + ').' : 'Eklenen Soru: kaynak notlarda yok, kapsam tamamlamak için eklendi.'}</p>`;
+    return h;
+  }
+
+  function render() {
+    const content = $('content');
+    const cats = data().cats;
+    let html = '', shown = 0;
+    for (const c of cats) {
+      if (state.ui.cat !== 'all' && state.ui.cat !== c.id) continue;
+      const qs = data().qs.filter((q) => q.c === c.id && matches(q));
+      if (!qs.length) continue;
+      shown += qs.length;
+      const { s, t } = catCount(c.id);
+      html += `<section class="cat" id="cat-${esc(c.id)}" aria-labelledby="h-${esc(c.id)}">
+        <div class="cat-head"><span class="ico" aria-hidden="true">${esc(c.icon || '•')}</span><h2 id="h-${esc(c.id)}">${esc(c.name)}</h2>
+        <div class="meta" data-cat-meta="${esc(c.id)}"><span class="cm-text">${s}/${t} · %${t ? Math.round((s / t) * 100) : 0}</span><div class="bar"><span style="width:${t ? (s / t) * 100 : 0}%"></span></div></div></div>
+        <div class="qlist">${qs.map(rowHtml).join('')}</div></section>`;
+    }
+    content.innerHTML = html || `<div class="empty"><p><strong>Sonuç bulunamadı.</strong></p><p>Arama terimini kısalt ya da filtreleri “Tüm sorular / Tüm kategoriler” olarak değiştir.</p></div>`;
+    const total = data().qs.length;
+    $('resultInfo').textContent = shown === total ? `${total} soru gösteriliyor` : `${shown} / ${total} soru filtreyle eşleşti`;
+    renderStats();
+  }
+
+  function renderModeChrome() {
+    document.querySelectorAll('.mode-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === state.ui.mode)));
+    document.querySelectorAll('#filterChips .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === state.ui.filter)));
+    $('profileNote').innerHTML = md(data().profile || '');
+    renderCatSelect();
+  }
+
+  function fullRender() { renderModeChrome(); render(); }
+
+  // ---------- Tek satırı yerinde güncelle (scroll pozisyonu korunur) ----------
+  function refreshRow(id) {
+    const el = document.getElementById('q-' + id);
+    const q = data().qs.find((x) => x.id === id);
+    if (!el || !q) return;
+    if (!matches(q)) { render(); return; }
+    el.outerHTML = rowHtml(q);
+    renderStats();
+  }
+
+  function setSolved(id, val) {
+    if (val) solvedMap()[id] = Date.now(); else delete solvedMap()[id];
+    if (val) openIds.delete(id);
+    persist();
+    refreshRow(id);
+    const btn = document.querySelector(`#q-${CSS.escape(id)} .q-toggle`);
+    if (btn) btn.focus({ preventScroll: true });
+    if (val) toast('Çözüldü olarak işaretlendi');
+  }
+
+  function toggleOpen(id) {
+    if (openIds.has(id)) openIds.delete(id); else openIds.add(id);
+    refreshRow(id);
+    const btn = document.querySelector(`#q-${CSS.escape(id)} .q-toggle`);
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
+  function gotoQuestion(id) {
+    const q = data().qs.find((x) => x.id === id);
+    if (!q) return;
+    // Hedef filtre dışında kalıyorsa filtreleri gevşet
+    if (!matches(q)) {
+      searchTerm = ''; $('searchInput').value = '';
+      state.ui.filter = 'all'; state.ui.cat = 'all'; persist();
+      renderModeChrome();
+    }
+    openIds.add(id);
+    render();
+    const el = document.getElementById('q-' + id);
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.querySelector('.q-toggle').focus({ preventScroll: true }); }
+  }
+
+  // ---------- Olaylar ----------
+  function bind() {
+    document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => {
+      if (state.ui.mode === b.dataset.mode) return;
+      state.ui.mode = b.dataset.mode; state.ui.cat = 'all'; openIds.clear(); persist(); fullRender();
+      window.scrollTo({ top: 0 });
+    }));
+    $('filterChips').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      state.ui.filter = b.dataset.f; persist(); renderModeChrome(); render();
+    });
+    $('catSelect').addEventListener('change', (e) => { state.ui.cat = e.target.value; persist(); render(); });
+    $('catNav').addEventListener('click', (e) => {
+      const b = e.target.closest('.cat-link'); if (!b) return;
+      state.ui.cat = b.dataset.cat; persist(); renderCatSelect(); render();
+      const top = $('main').getBoundingClientRect().top + window.scrollY - 160;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
+    let st;
+    $('searchInput').addEventListener('input', (e) => {
+      clearTimeout(st);
+      st = setTimeout(() => { searchTerm = norm(e.target.value.trim()); render(); }, 140);
+    });
+    $('content').addEventListener('click', (e) => {
+      const art = e.target.closest('article.q'); if (!art) return;
+      const id = art.dataset.id;
+      if (e.target.closest('.q-toggle')) return toggleOpen(id);
+      if (e.target.closest('.check')) return setSolved(id, !isSolved(id));
+      const act = e.target.closest('[data-act]');
+      if (act) {
+        if (act.dataset.act === 'solve') return setSolved(id, true);
+        if (act.dataset.act === 'unsolve') return setSolved(id, false);
+        if (act.dataset.act === 'close') return toggleOpen(id);
+      }
+      const go = e.target.closest('[data-goto]');
+      if (go) gotoQuestion(go.dataset.goto);
+    });
+    $('content').addEventListener('input', (e) => {
+      const t = e.target.closest('textarea[data-note]'); if (!t) return;
+      const v = t.value;
+      if (v.trim()) state.notes[t.dataset.note] = v; else delete state.notes[t.dataset.note];
+      persist();
+    });
+    $('themeBtn').addEventListener('click', () => {
+      const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      state.ui.theme = cur === 'dark' ? 'light' : 'dark'; applyTheme(); persist();
+    });
+
+    // Export
+    $('exportBtn').addEventListener('click', () => {
+      const payload = { app: 'interview-preparation', exportedAt: new Date().toISOString(), ...JSON.parse(JSON.stringify(state)) };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `interview-progress-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast('Yedek indirildi');
+    });
+    // Import (doğrulama + onay; mevcut veri üzerine yazılır)
+    $('importBtn').addEventListener('click', () => $('importFile').click());
+    $('importFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0]; e.target.value = '';
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { toast('Dosya çok büyük'); return; }
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!parsed || parsed.app !== 'interview-preparation' || !parsed.modes) throw new Error('format');
+        const next = migrate(parsed);
+        const cnt = Object.keys(next.modes.be.solved).length + Object.keys(next.modes.fe.solved).length;
+        if (!confirm(`Yedekte ${cnt} çözülmüş soru var. Mevcut ilerlemenin yerine geçsin mi?`)) return;
+        next.ui = { ...next.ui, theme: state.ui.theme };
+        state = next; applyAliases(state); openIds.clear(); persist(); fullRender();
+        toast('İlerleme içe aktarıldı');
+      } catch (err) { toast('Geçersiz yedek dosyası'); }
+    });
+    // Reset (yazarak onay)
+    const dlg = $('resetDialog');
+    $('resetBtn').addEventListener('click', () => {
+      $('resetModeName').textContent = state.ui.mode === 'be' ? 'Backend / Java' : 'Frontend / TS + React';
+      $('resetConfirm').value = ''; $('resetDo').disabled = true;
+      dlg.showModal(); $('resetConfirm').focus();
+    });
+    $('resetConfirm').addEventListener('input', (e) => { $('resetDo').disabled = e.target.value.trim().toLocaleUpperCase('tr') !== 'SIFIRLA'; });
+    $('resetCancel').addEventListener('click', () => dlg.close());
+    $('resetDo').addEventListener('click', () => {
+      const scope = dlg.querySelector('input[name=resetScope]:checked').value;
+      if (scope === 'all') { state.modes = { be: { solved: {} }, fe: { solved: {} } }; state.notes = {}; }
+      else state.modes[state.ui.mode].solved = {};
+      openIds.clear(); persist(); dlg.close(); render(); toast('İlerleme sıfırlandı');
+    });
+
+    // Sticky header yüksekliğine göre sidebar konumu
+    const setTop = () => {
+      const h = document.querySelector('header.top').offsetHeight;
+      document.documentElement.style.setProperty('--side-top', (h + 18) + 'px');
+      document.documentElement.style.scrollPaddingTop = (h + 12) + 'px';
+    };
+    window.addEventListener('resize', setTop); setTop();
+  }
+
+  function applyTheme() {
+    const t = state.ui.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+  }
+
+  async function init() {
+    computeNumbers();
+    await storage.open();
+    state = migrate(await storage.load());
+    applyAliases(state);
+    applyTheme();
+    bind();
+    fullRender();
+    // Diğer sekmede değişiklik olursa (localStorage) senkronize et
+    window.addEventListener('storage', (e) => {
+      if (e.key !== LS_KEY || !e.newValue) return;
+      try { const ui = state.ui; state = migrate(JSON.parse(e.newValue)); state.ui = ui; render(); } catch (err) {}
+    });
+  }
+  init();
+})();
+</script>
+</body>
+</html>
