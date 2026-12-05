@@ -62,7 +62,7 @@ aside.side{position:sticky;top:var(--side-top,200px);align-self:start;max-height
 .cat-link .mini{grid-column:2 / 4;height:3px;border-radius:9px;background:var(--border);overflow:hidden}
 .cat-link .mini>span{display:block;height:100%;background:var(--ok)}
 .ico{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:10.5px;font-weight:800;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);font-family:var(--mono)}
-.side-tools{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.side-tools{position:sticky;top:0;z-index:1;background:var(--bg);padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
 .side-tools .icon-btn{text-align:left}
 .profile-note{font-size:12.5px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px;margin-top:14px}
 
@@ -115,6 +115,7 @@ section.cat{margin-bottom:26px}
 pre{background:var(--code-bg);color:var(--code-text);padding:12px 14px;border-radius:8px;overflow:auto;font:12.5px/1.55 var(--mono);margin:6px 0;max-width:100%}
 code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:0 4px}
 pre code{background:none;border:0;padding:0;font-size:inherit}
+.fig{margin:8px 0 12px}.fig img{display:block;max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px}.fig figcaption{font-size:12px;color:var(--muted,#667085);margin-top:4px}
 .rel{display:flex;flex-wrap:wrap;gap:6px}
 .rel button{border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:3px 10px;font-size:12.5px;color:var(--accent)}
 .panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
@@ -188,15 +189,15 @@ dialog input[type=text]{width:100%;padding:8px;border:1px solid var(--border);bo
 
 <div class="wrap layout">
   <aside class="side" aria-label="Kategoriler">
-    <h2>Kategoriler</h2>
-    <ul class="cat-list" id="catNav"></ul>
-    <div class="profile-note" id="profileNote"></div>
     <div class="side-tools">
       <button class="icon-btn" type="button" id="exportBtn">⇩ İlerlemeyi dışa aktar (JSON)</button>
       <button class="icon-btn" type="button" id="importBtn">⇧ JSON içe aktar</button>
       <input type="file" id="importFile" accept="application/json,.json" hidden>
       <button class="icon-btn" type="button" id="resetBtn">↺ İlerlemeyi sıfırla…</button>
     </div>
+    <h2>Kategoriler</h2>
+    <ul class="cat-list" id="catNav"></ul>
+    <div class="profile-note" id="profileNote"></div>
   </aside>
 
   <main id="main">
@@ -509,6 +510,7 @@ window.QB = { be: { cats: [], qs: [] }, fe: { cats: [], qs: [] } };
     h += `<h3>Kısa cevap</h3><div class="short">${md(q.a)}</div>`;
     if (q.d) h += `<h3>Detaylı açıklama</h3>${md(q.d)}`;
     if (q.code) h += `<h3>Kod örneği</h3><pre><code>${esc(q.code)}</code></pre>`;
+    if (q.img && QB.img) h += `<h3>Görseller</h3>${q.img.map((im) => `<figure class="fig"><img src="${QB.img[im.f]}" alt="${esc(im.cap)}" loading="lazy" decoding="async"><figcaption>${esc(im.cap)}</figcaption></figure>`).join('')}`;
     if (q.sc) h += `<h3>Gerçek proje senaryosu</h3>${md(q.sc)}`;
     if (q.tip) h += `<h3>Mülakat ipucu</h3><div class="tip">${md(q.tip)}</div>`;
     if (q.imp) {
